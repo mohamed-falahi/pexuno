@@ -1,0 +1,28 @@
+{
+  "name": "pexuno",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "headers": "node scripts/generate-headers.mjs",
+    "build": "node scripts/generate-headers.mjs && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  },
+  "description": "Pexuno \u2014 a private, browser-based image optimizer. Convert, compress and resize images without uploading them.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
