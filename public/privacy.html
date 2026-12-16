@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy — Pexuno</title>
+    <meta
+      name="description"
+      content="Pexuno processes your images inside your browser. They are never uploaded. Here is exactly what the app stores and what it does not."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#2f54eb" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="stylesheet" href="/privacy.css" />
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="/">← Back to Pexuno</a>
+
+      <h1>Your images never leave your device.</h1>
+      <p class="lead">Pexuno does all of its work inside your browser. This page explains what that means in practice.</p>
+
+      <p class="promise">
+        <strong>The short version:</strong> there is no account, no upload, no tracking and no analytics. Your images are
+        read, changed and saved on your own computer or phone.
+      </p>
+
+      <h2>Your images</h2>
+      <ul>
+        <li>Images you add are read by your browser and processed in the page, using background workers that also run on your device.</li>
+        <li>They are never sent to Pexuno or to anyone else. The app has no server that could receive them.</li>
+        <li>The results exist only in your browser&rsquo;s memory until you download them. Closing the tab discards them.</li>
+        <li>
+          Images you download contain no hidden metadata such as GPS location or camera details, because each file is
+          rebuilt from the pixels.
+        </li>
+      </ul>
+
+      <h2>What Pexuno saves in your browser</h2>
+      <p>A few small settings are kept on your device so the app remembers you. They never leave it.</p>
+      <ul>
+        <li>Your light or dark theme choice.</li>
+        <li>Your last used format, quality and size settings, your saved presets, and your file name pattern.</li>
+        <li>
+          Copies of the app&rsquo;s own files (code and icons), so Pexuno can open without an internet connection. Your
+          images are never part of this.
+        </li>
+      </ul>
+      <p>Clear your browser&rsquo;s site data for this site to remove all of it.</p>
+
+      <h2>What Pexuno does not do</h2>
+      <ul>
+        <li>No cookies.</li>
+        <li>No analytics, advertising or tracking scripts.</li>
+        <li>No fonts, scripts or images loaded from other websites.</li>
+        <li>No accounts or sign-in.</li>
+      </ul>
+      <p>
+        A strict security policy backs this up: your browser is instructed to refuse any connection from the app to other
+        sites.
+      </p>
+
+      <h2>The one thing a website host can see</h2>
+      <p>
+        Like any website, whoever hosts Pexuno can see that your browser requested the page (for example your IP address
+        and the time), as ordinary server logs. That is about loading the app, not about your images, which they never
+        receive.
+      </p>
+
+      <h2>Check it yourself</h2>
+      <ul>
+        <li>
+          Open your browser&rsquo;s developer tools, go to the <code>Network</code> tab, then process some images. You will
+          see no requests carrying your files.
+        </li>
+        <li>Turn on airplane mode after the page has loaded once. Pexuno keeps working, which would be impossible if it needed a server.</li>
+      </ul>
+
+      <p class="updated">Last updated: December 2026.</p>
+    </main>
+  </body>
+</html>

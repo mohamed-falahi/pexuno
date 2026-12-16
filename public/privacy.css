@@ -1,0 +1,124 @@
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --border: #e6e8ec;
+  --text: #0e1116;
+  --muted: #5b6270;
+  --accent: #2f54eb;
+  --accent-text: #2f54eb;
+  --good: #157a43;
+  --good-bg: #ecfdf3;
+  --good-border: #c3ebd2;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b0c0f;
+  --surface: #101216;
+  --border: #22252c;
+  --text: #ececf0;
+  --muted: #a0a6b2;
+  --accent: #4361ee;
+  --accent-text: #8fa3ff;
+  --good: #6ee7a8;
+  --good-bg: #0f2a1c;
+  --good-border: #1d4a31;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: min(720px, 100% - 32px);
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-size: 14px;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.back:hover,
+a:hover {
+  text-decoration: underline;
+}
+
+a {
+  color: var(--accent-text);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 40px 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0 0 24px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.promise {
+  padding: 16px 18px;
+  color: var(--text);
+  background: var(--good-bg);
+  border: 1px solid var(--good-border);
+  border-radius: 12px;
+}
+
+.promise strong {
+  color: var(--good);
+}
+
+p,
+ul {
+  margin: 0 0 12px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+code {
+  padding: 1px 6px;
+  font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.updated {
+  margin-top: 40px;
+  font-size: 14px;
+  color: var(--muted);
+}
