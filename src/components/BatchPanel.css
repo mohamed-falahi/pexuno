@@ -1,0 +1,269 @@
+.batch {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.batch__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.batch__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.batch__title h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.batch__summary {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.batch__summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.batch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.batch__spacer {
+  flex: 1 1 0;
+}
+
+.batch__zip {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.batch__notice {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.batch__overall {
+  display: grid;
+  gap: 6px;
+}
+
+.batch__overall p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.batch__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip span {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-subtle);
+}
+
+.chip:hover {
+  background: var(--surface-hover);
+}
+
+.chip[aria-pressed='true'] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.chip:focus-visible,
+.qrow__name:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.batch__engine {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-subtle);
+}
+
+/* ---- queue ---- */
+.queue {
+  display: grid;
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.qrow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.qrow:last-child {
+  border-bottom: 0;
+}
+
+.qrow__thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  background: var(--surface-sunken);
+  border-radius: 6px;
+}
+
+.qrow__main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.qrow__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.qrow__name {
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.qrow__name:hover {
+  color: var(--accent-text);
+}
+
+.qrow__meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.qrow__meta--error {
+  color: var(--danger-text);
+}
+
+.qrow__good {
+  color: var(--success-text);
+}
+
+.qrow__bad {
+  color: var(--warning-text);
+}
+
+.qrow__progress {
+  display: grid;
+  gap: 4px;
+  max-width: 320px;
+}
+
+.qrow__stage {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.qrow__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.badge--processing {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.badge--completed {
+  color: var(--success-text);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.badge--failed {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.badge--outdated {
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+
+@media (max-width: 640px) {
+  .qrow {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .qrow__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}

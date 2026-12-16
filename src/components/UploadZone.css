@@ -1,0 +1,149 @@
+.upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 24px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.upload__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.upload__title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.upload__hint {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.upload__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.upload__formats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.upload__format {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-sunken);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.upload__note {
+  font-size: 12.5px;
+  color: var(--text-subtle);
+}
+
+/* Files are being dragged somewhere over the page. */
+.upload.is-dragging {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+  background: var(--accent-soft);
+}
+
+/* Files are over the zone itself. */
+.upload.is-over {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.upload.is-over .upload__icon {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--accent-text);
+}
+
+/* Slim strip once the workspace has images. */
+.upload--compact {
+  flex-direction: row;
+  gap: 14px;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.upload--compact .upload__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.upload--compact .upload__copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.upload--compact .upload__title {
+  font-size: 14px;
+}
+
+.upload--compact .upload__hint {
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .upload {
+    padding: 32px 16px;
+  }
+
+  .upload--compact {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .upload--compact .btn {
+    width: 100%;
+  }
+}
+
+.upload__paste {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--text-subtle);
+}
+
+.upload__paste kbd {
+  padding: 1px 6px;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}

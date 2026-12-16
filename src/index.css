@@ -1,0 +1,258 @@
+/* ---------- Design tokens ---------- */
+
+:root {
+  color-scheme: light;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui,
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-sunken: #f4f5f7;
+  --surface-hover: #f1f2f5;
+
+  --border: #e6e8ec;
+  --border-strong: #d4d8df;
+
+  --text: #0e1116;
+  --text-muted: #5b6270;
+  --text-subtle: #656c7a;
+
+  --accent: #2f54eb;
+  --accent-hover: #2848d1;
+  --accent-contrast: #ffffff;
+  --accent-text: #2f54eb;
+  --accent-soft: rgb(47 84 235 / 6%);
+  --focus: #2f54eb;
+
+  --success: #178a4a;
+  --success-text: #157a43;
+  --success-bg: #ecfdf3;
+  --success-border: #c3ebd2;
+
+  --warning-text: #8a4b00;
+  --warning-bg: #fff8eb;
+  --warning-border: #f6dfae;
+
+  --danger-text: #b42318;
+  --danger-bg: #fef3f2;
+  --danger-border: #fcd5d1;
+
+  --checker-a: #ffffff;
+  --checker-b: #eceef2;
+
+  --overlay: rgb(10 12 16 / 62%);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 5%);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0a0b0d;
+  --surface: #101216;
+  --surface-sunken: #0b0c0f;
+  --surface-hover: #171a20;
+
+  --border: #22252c;
+  --border-strong: #343944;
+
+  --text: #ececf0;
+  --text-muted: #a0a6b2;
+  --text-subtle: #858b98;
+
+  --accent: #4361ee;
+  --accent-hover: #5573f2;
+  --accent-contrast: #ffffff;
+  --accent-text: #8fa3ff;
+  --accent-soft: rgb(143 163 255 / 8%);
+  --focus: #8fa3ff;
+
+  --success: #3ecf8e;
+  --success-text: #6ee7a8;
+  --success-bg: #0f2a1c;
+  --success-border: #1d4a31;
+
+  --warning-text: #f5c26b;
+  --warning-bg: #2a2010;
+  --warning-border: #5a4318;
+
+  --danger-text: #ff9b92;
+  --danger-bg: #2a1315;
+  --danger-border: #5a2227;
+
+  --checker-a: #14161b;
+  --checker-b: #1d2027;
+
+  --shadow-sm: none;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* :where() keeps this reset at zero specificity so component styles can override it. */
+:where(ul[role='list']) {
+  list-style: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* ---------- Shared building blocks ---------- */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn--ghost:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.btn--sm {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.btn--danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.skeleton-line {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-sunken);
+}
+
+.skeleton-line--short {
+  width: 55%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
