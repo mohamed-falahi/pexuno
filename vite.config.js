@@ -1,11 +1,13 @@
-import { existsSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { SECURITY_HEADERS } from './security-headers.mjs';
+import { PAGES } from './seo/pages.mjs';
+import { homeNoscript, pagePath, renderLlms, renderPage, renderRobots, renderSitemap } from './seo/render.mjs';
 
 /** Files in public/ that the app never needs offline. */
-const NOT_PRECACHED = new Set(['sw.js', '_headers', 'og-image.png', 'robots.txt']);
+const NOT_PRECACHED = new Set(['sw.js', '_headers', 'og-image.png', 'robots.txt', 'tools.css']);
 
 function listPublicFiles(dir, base = dir) {
   if (!existsSync(dir)) return [];
@@ -65,14 +67,48 @@ function htmlSiteUrl(mode) {
         const cleaned = url
           ? html
           : html.replace(/^[ \t]*<link rel="canonical"[^>]*>\n/m, '').replace(/^[ \t]*<meta property="og:url"[^>]*>\n/m, '');
-        return cleaned.replaceAll('__SITE_URL__', url);
+        return cleaned.replaceAll('__SITE_URL__', url).replace('<!--SEO_NOSCRIPT-->', homeNoscript());
       },
     },
   };
 }
 
+
+/**
+ * Search-engine and AI-assistant discoverability, written into dist/ at build time:
+ * one static page per tool (crawlers do not need to run the app to read them),
+ * sitemap.xml, robots.txt (with the sitemap line) and llms.txt.
+ * The sitemap, robots and llms files need the absolute site URL (VITE_SITE_URL).
+ */
+function seoFiles(mode) {
+  const url = siteUrl(mode);
+  let outDir;
+  const write = (file, content) => {
+    const target = join(outDir, file);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, content);
+  };
+  return {
+    name: 'pexuno-seo-files',
+    apply: 'build',
+    configResolved(config) {
+      outDir = join(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      for (const page of PAGES) write(`${pagePath(page.slug).slice(1)}index.html`, renderPage(page, url));
+      if (!url) {
+        console.warn('\n[pexuno] VITE_SITE_URL is not set: sitemap.xml, robots.txt and llms.txt were not generated.\n');
+        return;
+      }
+      write('sitemap.xml', renderSitemap(url));
+      write('robots.txt', renderRobots(url));
+      write('llms.txt', renderLlms(url));
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), htmlSiteUrl(mode), precacheManifest()],
+  plugins: [react(), htmlSiteUrl(mode), precacheManifest(), seoFiles(mode)],
   // Workers are loaded as ES modules (`new Worker(url, { type: 'module' })`).
   worker: { format: 'es' },
   // `npm run preview` serves the same security headers as production.

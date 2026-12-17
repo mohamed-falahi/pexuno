@@ -31,7 +31,7 @@ test('all the usual security headers are present', () => {
 test('index.html and the privacy page need no inline scripts or styles', () => {
   for (const file of ['index.html', 'public/privacy.html']) {
     const html = read(file);
-    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), `${file} has an inline script`);
+    assert.ok(!/<script(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>/i.test(html), `${file} has an inline script`);
     assert.ok(!/<style[\s>]/i.test(html), `${file} has an inline <style>`);
     assert.ok(!/\sstyle=/i.test(html), `${file} has an inline style attribute`);
     assert.ok(!/(src|href)="https?:\/\//i.test(html.replace(/<link rel="canonical"[^>]*>/, '')), `${file} loads something from another site`);

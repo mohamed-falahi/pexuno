@@ -1,15 +1,23 @@
 import { useCallback, useEffect, useMemo, useReducer } from 'react';
 import { loadPattern, loadSettings, savePattern, saveSettings } from '../processing/presets';
 import { batchSettingsReducer, effectiveSettings, initialBatchSettings } from '../batch/settingsState';
+import { settingsReducer } from '../processing/settingsReducer';
+import { readDeepLink } from '../utils/deepLink';
 import { useEncodingSupport } from './useEncodingSupport';
 
 /** Shared settings, per-image custom settings and per-image output names. */
 export function useBatchSettings(images) {
-  const [state, dispatch] = useReducer(batchSettingsReducer, undefined, () => ({
-    ...initialBatchSettings,
-    shared: loadSettings(),
-    pattern: loadPattern(),
-  }));
+  const [state, dispatch] = useReducer(batchSettingsReducer, undefined, () => {
+    // A link such as /?to=png picks the output format; the 'support' check below
+    // still falls back if this browser cannot encode it.
+    const { format } = readDeepLink();
+    const saved = loadSettings();
+    return {
+      ...initialBatchSettings,
+      shared: format ? settingsReducer(saved, { type: 'format', format }) : saved,
+      pattern: loadPattern(),
+    };
+  });
   const support = useEncodingSupport();
 
   useEffect(() => {

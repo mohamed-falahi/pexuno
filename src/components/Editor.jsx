@@ -5,6 +5,7 @@ import { useProcessedImage } from '../hooks/useProcessedImage';
 import { computeGeometry } from '../processing/geometry';
 import { toEngineSettings } from '../processing/settings';
 import { downloadUrl } from '../utils/download';
+import { readDeepLink } from '../utils/deepLink';
 import { CompareSlider } from './CompareSlider';
 import { ExportBar } from './ExportBar';
 import { ResultMessages } from './ResultMessages';
@@ -36,7 +37,7 @@ export function Editor({
   onAnnounce,
 }) {
   const support = useEncodingSupport();
-  const [tool, setTool] = useState('convert');
+  const [tool, setTool] = useState(() => readDeepLink().tool ?? 'convert');
   const metadata = useMetadata(image);
 
   const engineSettings = useMemo(() => toEngineSettings(settings), [settings]);
